@@ -103,8 +103,26 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
 
-        # --- avaleht ---
+        # --- uus kasutaja: uusim tund on vaikimisi (30. nov) ---
         ctx, page, js = uus(b)
+        uusim = page.evaluate("() => window.KEEL_TUNNID[0]")
+        kontrolli(page.evaluate("() => HMoodul._aktiivne.D.valik.tund") == uusim["id"], "uusim tund on vaikimisi valitud")
+        kontrolli(page.locator("#readmap .rr").count() == len(uusim["read"]), "avalehel uusima tunni laused")
+        kontrolli(page.locator(".chip, [aria-pressed]", has_text="Where's the museum?").count() >= 1, "vana tund on valitav")
+        # kolm ringi uue tunniga läbi, kõik õigesti — iga lause jõuab tõlkimiseni
+        nahtud_sammud = set()
+        for ring in range(3):
+            page.click("#againBtn" if ring else "#startBtn")
+            page.wait_for_timeout(300)
+            while not page.locator("#s-result").is_visible():
+                q = cur(page); nahtud_sammud.add(q["samm"])
+                vasta_oigesti(page, q); edasi(page)
+        kontrolli({"tutvu", "lunk", "kokku", "kuula", "tolgi"} <= nahtud_sammud, "uues tunnis tulevad kõik viis sammu", nahtud_sammud)
+        kontrolli(len(js) == 0, "konsoolis vigu pole (0)", js)
+        ctx.close()
+
+        # --- avaleht (Unit 4 tund, 10 lauset) ---
+        ctx, page, js = uus(b, {"keel_v1": {"stats": {}, "tund": "u4l4"}})
         kontrolli(page.locator("#readmap .rr").count() == 10, "avalehel 10 rida")
         kontrolli(page.locator("#readmap .rr").first.locator(".tapid i").count() == 5, "igal real 5 täppi")
         kontrolli(page.inner_text("#trainMeta") == "5 lauset", "Harjuta nupul ringi pikkus", page.inner_text("#trainMeta"))
@@ -194,7 +212,7 @@ def main():
             rid = f"u4l4-{n:02d}"
             for s in ("tutvu", "lunk", "kokku"):
                 stats[f"{rid}:{s}"] = {"n": 1, "ok": 1, "streak": 1, "lastOk": True, "t": 1, "labi": True}
-        ctx, page, js = uus(b, {"keel_v1": {"stats": stats}})
+        ctx, page, js = uus(b, {"keel_v1": {"stats": stats, "tund": "u4l4"}})
         page.click("#startBtn")
         page.wait_for_timeout(300)
         q = cur(page)

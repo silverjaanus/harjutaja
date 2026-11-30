@@ -89,7 +89,7 @@ def main():
         kontrolli(page.locator("#val-rada .chip").count() == 2, "raja valikuid on kaks")
         kontrolli(page.get_attribute("#val-rada .chip:has-text('Kooli laused')", "aria-pressed") == "true", "vaikimisi kooli laused")
         kontrolli(page.locator("#blk-tund").is_visible() and not page.locator("#blk-teema").is_visible(), "kooli rajal on Tund, pole Teemat")
-        kontrolli(page.locator("#readmap .rr").count() == 10, "kooli rajal 10 lauset")
+        kontrolli(page.locator("#readmap .rr").count() == page.evaluate("() => KEEL_TUNNID[0].read.length"), "kooli rajal uusima tunni laused")
         vali(page, "Sõnad ekraanilt")
         kontrolli(not page.locator("#blk-tund").is_visible() and page.locator("#blk-teema").is_visible(), "ekraanirajal on Teema, pole Tundi")
         kontrolli(page.locator("#readmap .rr").count() == 8, "YouTube'is 8 sõna", page.locator("#readmap .rr").count())
