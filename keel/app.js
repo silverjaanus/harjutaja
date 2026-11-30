@@ -686,7 +686,11 @@
         if (!d.audioWarmS[t.id]) KHeli.soojendaSonad(t.sonad, () => { d.audioWarmS[t.id] = true; api.save(); });
         return;
       }
-      if (!d.audioWarm) KHeli.soojenda(tund().read, () => { d.audioWarm = true; api.save(); });
+      /* Iga tunni heli läheb vahemällu eraldi (30. nov: teine tund lisandus;
+         vana lipp audioWarm tähendas ainult esimest tundi). */
+      d.audioWarmT = d.audioWarmT || {};
+      const t = tund();
+      if (!d.audioWarmT[t.id]) KHeli.soojenda(t.read, () => { d.audioWarmT[t.id] = true; api.save(); });
     },
     /* Edetabelis on „Selged laused" — ekraanisõnad sinna ei lähe (plaan 16. sept). */
     selgedArv: d => selged(d.stats),

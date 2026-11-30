@@ -3,7 +3,7 @@
 global.window = {};
 require('./tunnid.js');
 const L = require('./lause.js');
-const READ = window.KEEL_TUNNID[0].read;
+const READ = window.KEEL_TUNNID.find(t => t.id === 'u4l4').read;
 let vigu = 0, n = 0;
 function ok(c, m) { n++; if (!c) { vigu++; console.log('VIGA:', m); } }
 

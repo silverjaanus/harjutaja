@@ -18,6 +18,32 @@
 (function () {
   'use strict';
   window.KEEL_TUNNID = [
+    /* Uusim tund on esimene: see on uuele kasutajale vaikimisi valitud.
+       30. nov 2026: eKooli kodune ülesanne (test 1. dets) „phrases from the
+       notebook" — fraasid on täpselt nii, nagu õpetaja need andis.
+       Vasted Fable'ilt: „Ta" ei ütle sugu, seega märge sulgudes
+       („Ta (tüdruk)" → She, „talle (poiss)" → him); „tunneb" → feels
+       („katsub" → touches); „punnid" → bumps („täpid" → dots);
+       „talle" → to him („temaga" → with him); „oskavad" → can;
+       „väravpall" (EKSS, Paralümpiakomitee: pimedate väravpall);
+       „pikk kepp" → long cane („valge kepp" → white cane);
+       „kelluke" → bell („kell" → clock). */
+    {
+      id: "wcda",
+      nimi: "We can do anything",
+      kirjeldus: "Fraasid vihikust",
+      read: [
+        { id: "wcda-01", en: "They are blind.", et: "Nad on pimedad.", lunk: "blind" },
+        { id: "wcda-02", en: "How do they do these things?", et: "Kuidas nad neid asju teevad?", lunk: "things" },
+        { id: "wcda-03", en: "She uses braille to read.", et: "Ta (tüdruk) kasutab punktkirja, et lugeda.", lunk: "braille" },
+        { id: "wcda-04", en: "She feels the bumps with her fingers.", et: "Ta (tüdruk) tunneb sõrmedega punne.", lunk: "bumps" },
+        { id: "wcda-05", en: "The phone is talking to him.", et: "Telefon räägib talle (poiss).", lunk: "talking" },
+        { id: "wcda-06", en: "Special phones with braille or buttons.", et: "Erilised telefonid punktkirja või nuppudega.", lunk: "buttons" },
+        { id: "wcda-07", en: "Some children use a long cane.", et: "Mõned lapsed kasutavad pikka keppi.", lunk: "cane" },
+        { id: "wcda-08", en: "They can play goalball.", et: "Nad oskavad väravpalli mängida.", lunk: "goalball" },
+        { id: "wcda-09", en: "The ball has got a bell inside.", et: "Pallil on sees kelluke.", lunk: "bell" }
+      ]
+    },
     {
       id: "u4l4",
       nimi: "Where's the museum?",
